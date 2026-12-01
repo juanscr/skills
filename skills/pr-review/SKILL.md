@@ -61,4 +61,7 @@ post.
 If the PR head changed since the review, do not post; rerun the review. Post
 one concise line comment per approved finding with the problem, impact, and
 suggested fix. Use a general comment only for an approved finding that cannot
-be anchored to a line. Report the links to the comments created.
+be anchored to a line. Report the links to the comments created. If no blockers
+or high priority items are found, the PR can be approved by the agent on behalf
+of the user; if material findings or lower priority items are found, the pull
+request can be approved with suggestions.
