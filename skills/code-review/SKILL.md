@@ -13,7 +13,8 @@ Review one change against its intent, read-only. Follow
 - Base and head revisions; head defaults to `HEAD`. Keep both fixed for the
   run.
 - Originating intent: user request, issue, approved plan, or PR description.
-- Spec commits, when the change follows a plan spec.
+- Spec commits, and later corrections to spec tests with their reasons, when
+  the change follows a plan spec.
 - Validation evidence already produced, when available.
 - Mode: `Deep` by default, `Spec` for a spec commit before implementation, or
   `Follow-up` with the previously reviewed head and the open findings.
@@ -32,14 +33,15 @@ changed.
 | Mode | Reviewers |
 | --- | --- |
 | Deep, cohesive change (docs, agent instructions, config, test-only, or where separate lenses would read the same evidence) | One: `combined-reviewer.md` |
-| Deep, production behavior with distinct contracts or call paths | Three in parallel: `code-quality-reviewer.md`, `specification-fidelity-reviewer.md`, `skeptical-risk-reviewer.md` |
+| Deep, production behavior, and the repository has its own review skill | One: `combined-reviewer.md`, alongside the repository review |
+| Deep, production behavior with distinct contracts or call paths, and no repository review skill | Three in parallel: `code-quality-reviewer.md`, `specification-fidelity-reviewer.md`, `skeptical-risk-reviewer.md` |
 | Spec | One: `spec-reviewer.md`. |
-| Follow-up | One: `follow-up-reviewer.md`. If the delta meets a Deep invalidation condition, return `deep review required` instead. |
+| Follow-up | One: `follow-up-reviewer.md`. If the delta meets a Deep invalidation condition, return `deep review required` instead, unless the caller marks the follow-up as final. |
 
 Classify by the behavior the change controls, not file extension.
 
-When the repository has its own review skill, also run it in parallel; see
-`references/repository-review.md`.
+In Deep mode, when the repository has its own review skill, run it in parallel;
+see `references/repository-review.md`.
 
 ## Findings
 

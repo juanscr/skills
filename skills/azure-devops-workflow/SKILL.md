@@ -21,6 +21,9 @@ for the artifact:
 - The user's request authorizes that exact mutation. Ask again before bulk
   changes, deleting or unlinking, completing or abandoning a PR, bypassing
   policy, deleting a source branch, or sending content the user has not seen.
+- A `babysit-pr` run, or a plan whose log records `authorization`, already
+  authorizes publishing, describing, replying on, and completing its own PRs.
+  Do not ask again for those. It never authorizes bypassing policy.
 - Read the artifact before changing it and again afterwards to verify the
   result. A successful exit code is not proof.
 - In a multi-step operation, stop at the first failure. Report anything created

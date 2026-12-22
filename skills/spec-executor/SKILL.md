@@ -14,7 +14,7 @@ Read `test-quality` and its references first.
 
 - The phase's spec items and acceptance criteria from the plan.
 - The repository, branch, and validation commands.
-- For a revision: the spec-check findings or implementer evidence to address.
+- For a revision: the spec-check findings to address.
 
 ## Write
 
@@ -39,32 +39,25 @@ state.
 Run the narrowest command covering the spec tests, then existing tests.
 
 - Every spec test fails because its behavior or structure is missing.
+- Every spec test reaches the real path at its seam: no mock returns the
+  expected answer whatever the input, and no error response counts as a pass.
 - A spec test that passes is either already implemented (report it) or does not
   discriminate (fix it).
 - Existing tests still pass.
 
 Commit the spec tests and stubs in one local commit.
 
-## Resolve with the implementer
+## Revise once
 
-Communicate directly with the implementer about test failures and assumptions;
-use the coordinator as relay when needed. Resolve test defects and harness
-problems without user input when the approved contract stays unchanged. Do
-not prescribe the feature implementation or weaken expectations to fit it.
-
-Only you edit spec tests. Coordinate a pause in affected implementation before
-editing or validating on the shared worktree. Commit corrections separately,
-return the updated mapping and evidence, and wait for the coordinator's spec
-check before implementation resumes. If behavior is already implemented,
-show that the corrected test still detects its absence.
-
-If resolution requires changing an approved requirement or decision, return
-the evidence to the coordinator for user approval. Do not reinterpret it.
+The spec check runs once. Fix its blockers in one new commit without amending,
+and return the updated mapping and evidence. Report any blocker you disagree
+with or cannot fix, with the reason; the final review picks it up. After that
+your work is done: the implementer corrects any test it proves wrong.
 
 ## Return
 
 - Commit SHA.
 - Mapping: spec ID to test identifiers.
 - Failure evidence per spec test.
-- Spec items that cannot be tested as written, with evidence. Do not reinterpret
-  them.
+- Spec items that cannot be tested as written, with evidence and the smallest
+  correction you propose. Finish the other items; do not wait for an answer.

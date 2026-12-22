@@ -4,8 +4,9 @@ description: Use only when the user explicitly invokes design-plan.
 ---
 
 Guide the user to an approved design they understand and can defend, then
-coordinate its execution. The user owns outcomes and decisions; the agent owns
-facts and implementation details.
+execute it without them. Planning is where the user is heavily involved:
+settle here everything that would otherwise interrupt execution. The user owns
+outcomes and decisions; the agent owns facts, tests, and implementation.
 
 ## Inputs
 
@@ -49,33 +50,38 @@ repository and feature name are known.
 
 Create `index.<format>` following the artifact requirements. Split the work
 into coherent, reviewable behavior slices; avoid infrastructure-only phases
-unless independently useful. Later phases may keep unknowns that do not block
-the first. Invoke `acceptance-test-driven-development` to define each settled
-phase's criteria and Spec section for plan approval. A phase cannot start
-without an approved spec.
+unless independently useful. Settle every phase you can; a later phase may keep
+unknowns only when they depend on an earlier phase's result. Invoke
+`acceptance-test-driven-development` to define each settled phase's criteria
+and Spec section for plan approval.
+
+Before asking for approval, remove likely interruptions:
+
+- Confirm from the repository that each Spec seam has a harness that can run
+  it, locally and in CI. Where none exists, settle with the user what evidence
+  is enough.
+- Infer the target branch, required validation, and PR strategy (default: one
+  pull request per phase). Ask only when unclear.
+- Identify phases that need an earlier one deployed, not just merged.
+- Offer a GitHub issue or Azure DevOps work item, if useful.
 
 When the user asks about something, answer it and fold the answer into the
-plan when it belongs there. Present the plan for explicit approval.
-
-After approval, optionally offer a concise GitHub issue or Azure DevOps work
-item. Ask for the provider and permission before creating one.
+plan when it belongs there. Present the plan for explicit approval. State that
+approval also authorizes the run: the agent will implement, publish, and merge
+every phase without asking again, except as listed in `execute-phase`. Record
+any limit the user sets.
 
 ## 3. Create the Agent's log
 
-Infer the target branch and required validation from the repository; ask only
-when unclear. Default to one pull request per phase.
-
-Create `execution-progress.json` following the artifact requirements, with
-every phase `not started`. For an existing feature folder, update the log in
-place: reconcile phases by ID, keep all history, mark removed phases
-`superseded`, and resolve the pending re-plan amendment.
+Create `execution-progress.json` following the artifact requirements, with the
+authorization recorded and every phase `not started`. For an existing feature
+folder, update the log in place: reconcile phases by ID, keep all history, mark
+removed phases `superseded`, and resolve the pending re-plan amendment.
 
 ## 4. Continue as coordinator
 
 Invoke `continue-plan` with the absolute feature-folder path and the action
-**implement the current phase**. A folder-only handoff requests status, not
-execution.
+**execute the plan**. A folder-only handoff requests status, not execution.
 
-Remain the coordinator. Pause for user decisions, publication approval, and
-merge reports. To replace the coordinator or clear the session, invoke
-`handoff`.
+Remain the coordinator until every phase is merged. To replace the coordinator
+or clear the session, invoke `handoff`.

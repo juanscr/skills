@@ -31,14 +31,14 @@ blockers, material improvements, and genuine design decisions.
 
 ### Spec
 
-One reviewer on a spec commit, before implementation. Report blockers and
+One reviewer on a spec commit, once, before implementation. Report blockers and
 design decisions only, using the spec executor's failure evidence.
 
 ### Follow-up
 
 One reviewer after fixes to a Deep-reviewed change. Give every open finding a
 status: `resolved`, `unresolved`, `regressed`, or
-`superseded by approved amendment`. Review the delta in the context of the
+`superseded by recorded amendment`. Review the delta in the context of the
 final diff and report only:
 
 - reachable correctness or compatibility blockers;
@@ -69,8 +69,13 @@ Run a new Deep review only when later changes invalidate the earlier review by:
 
 The fact that `HEAD` changed does not invalidate a review by itself.
 
+When the caller marks a Follow-up as **final**, do not ask for a new Deep
+review. Cover the areas these conditions name in full within the Follow-up.
+
 ## Spec integrity
 
-Spec tests are the tests added or changed by the supplied spec commits. Any
-other change to them is a blocker in every mode, unless an approved amendment
-covers it. Check this before anything else.
+Spec tests are the tests added or changed by the supplied spec commits. Check
+every later change to them before anything else. A change is acceptable when the
+test still proves its approved example, or the example as corrected by a
+recorded amendment. It is a blocker when it weakens or removes that proof, or
+fits the test to the implementation.

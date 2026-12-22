@@ -34,6 +34,8 @@ when the user requires the structure itself.
 Resolve ambiguous expectations with the user. Get explicit approval of the
 criteria and examples before writing tests. When called by `design-plan`,
 include them in the plan's approval and return control; do not start execution.
+When `amend-plan` adds or corrects items during an approved run, its rules decide
+who approves them.
 
 ## Write the failing spec
 
@@ -45,37 +47,44 @@ feature behavior.
 Require its spec commit, spec-to-test mapping, and evidence that each test
 fails because the required behavior or structure is missing. Broken setup is
 not a valid failure. Report already-satisfied items instead of forcing them to
-fail. Review the tests against the approved contract before implementation.
+fail.
+
+Check the tests once with `code-review` in `Spec` mode. `spec-executor` fixes
+the blockers in one new commit. Do not check again: carry anything still open
+into the final review and start implementation.
 
 ## Implement independently
 
-Only after the spec check passes, dispatch a different child worker. Pass only
-the approved spec and its criteria, the acceptance tests and mapping, and the
-repository, branch, and validation commands. Do not pass an implementation
+Then dispatch a different child worker. Pass only the approved spec and its
+criteria, the acceptance tests and mapping, open findings from the check, and
+the repository, branch, and validation commands. Do not pass an implementation
 plan or solution sketches. The implementer owns the approach; the spec owns
 the requirements.
 
 The implementer follows `test-quality`, makes the tests pass, and refactors
-while keeping them green. It may add focused tests but never edits the spec
-tests.
+while keeping them green. It may add focused tests.
+
+## Correct a wrong test
+
+The implementer fixes a spec test that misstates its approved example or has a
+broken setup. It does not pause, ask, or hand the test back. The fix:
+
+- goes in its own commit, with test changes only;
+- still asserts the approved example and still fails without the behavior; and
+- is reported with the spec ID, the evidence, and the reason.
+
+A test is not wrong because the implementation fails it. Never weaken one to
+make it pass. The final review checks each correction against the approved
+example.
 
 ## Resolve without the user
 
-After approval, the workers may communicate directly to exchange evidence,
-clarify the contract, and correct their own assumptions. The coordinator
-relays messages when direct communication is unavailable. Do not ask the user
-to settle test defects, harness problems, or implementation choices that leave
-the approved contract unchanged.
-
-Keep edits sequential on the shared worktree. The implementer pauses affected
-work while `spec-executor` corrects a test. Record the new spec commit and
-mapping, repeat the spec check, then resume implementation. A passing test
-alone does not prove a correction still detects missing behavior.
-
-Escalate only when resolution requires changing an approved outcome,
-criterion, example, public contract, or decision. Return the evidence and the
-exact decision needed; use `amend-plan` for an existing plan. Workers cannot
-weaken the spec merely to make the implementation pass.
+Do not ask the user to settle test defects, harness problems, review findings,
+or implementation choices. When an approved criterion or example is itself
+wrong, the coordinator makes the smallest correction that keeps the outcome,
+records why, and reports it at the end; use `amend-plan` for an existing plan.
+Ask only when an approved outcome, public contract, or decision must change,
+and continue unaffected work meanwhile.
 
 Require passing acceptance tests, relevant regression tests, and repository
 checks. Report unproved criteria and blockers plainly.

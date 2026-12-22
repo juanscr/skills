@@ -19,6 +19,9 @@ only what the user must understand, decide, defend, or approve:
    Number criteria `AC-<phase>.<n>`.
 5. **Spec**: each settled phase's executable examples, defined through
    `acceptance-test-driven-development` and approved with the plan.
+6. **Execution**: target branch, validation, PR strategy, how each Spec seam
+   runs here, deployment dependencies between phases, and what the agent will
+   do without asking, including merging.
 
 Merge or omit sections 1-3 when the design is small. Leave out file lists, code
 sketches, and work order unless the user asks for them or a decision depends on
@@ -48,9 +51,10 @@ action changes. It contains at least:
 | `schemaVersion` | `3` |
 | `feature`, `repository`, `plan` | Title, absolute repository path, and plan path. |
 | `targetBranch`, `validation`, `prStrategy` | Target branch, required validation commands, and PR strategy. |
+| `authorization` | When the user approved the plan, that approval covers publishing and merging, and any limits they set. When absent, the run is not authorized. |
 | `coordinator` | `id`, `status` (`active`, `handoff-ready`, or `complete`), and `updatedAt`. |
 | `current` | `phase`, the exact next `action`, and any pending question for the user. |
-| `phases` | Keyed by stable ID (`"1"`, `"1.1"`): `name`, `status`, notes path when present, and execution state as it exists: source branch, starting SHA (the review fixed point), spec (spec commits, spec item to test mapping, spec-check result), workers and worktree, commits, validation, review state (Deep-review head, open findings, rounds used), PR, and blocker. |
+| `phases` | Keyed by stable ID (`"1"`, `"1.1"`): `name`, `status`, notes path when present, and execution state as it exists: source branch, starting SHA (the review fixed point), spec (spec commits, later test corrections and their reasons, spec item to test mapping, spec-check result), workers and worktree, commits, validation, review state (Deep-review head, open and dismissed findings, follow-up done), PR, and blocker. |
 | `amendments` | Each plan change: ID, trigger, evidence, change, who decided, and when. |
 
 Add anything else needed to resume, in whatever shape is clearest. Never record

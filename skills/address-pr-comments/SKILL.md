@@ -6,8 +6,8 @@ description: Use when addressing pull request feedback.
 # Address Pull-Request Comments
 
 Turn the active feedback on one pull request into an evidence-backed action
-plan, wait for explicit approval, then implement the approved plan and close
-the loop with every commenter.
+plan, settle what you can, ask only about what needs the user's judgment, then
+implement it and close the loop with every commenter.
 
 ## Input
 
@@ -52,6 +52,9 @@ judge the change sound and it needs no user decision, and record why. Present
 only the comments that need the user's judgment, Conflicting ones first. When
 none do, go straight to fixing. A user-approved No-Go or Conflicting override
 becomes an explicit scope decision; record that decision with the change.
+
+When the pull request belongs to a plan, `amend-plan` decides who settles a
+comment that conflicts with the plan.
 
 ## 4. Implement with the right test boundary
 

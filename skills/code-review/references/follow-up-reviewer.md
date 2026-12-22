@@ -16,7 +16,7 @@ Return:
 ```yaml
 verifications:
   - id: CR-1
-    status: resolved | unresolved | regressed | superseded by approved amendment
+    status: resolved | unresolved | regressed | superseded by recorded amendment
     evidence: "specific code and contract evidence"
 findings:
   - severity: blocker

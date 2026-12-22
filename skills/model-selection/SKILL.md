@@ -15,3 +15,5 @@ delegated work, not its file extension or the review mode's name:
 
 Apply the selected settings to the child dispatch. If the model or a requested
 setting is unavailable, report the limitation and ask before substituting.
+While executing an approved plan, use the closest available model instead of
+asking, and record the substitution.

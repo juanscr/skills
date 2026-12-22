@@ -22,7 +22,7 @@ In an active Copilot CLI session, run `/skills reload` after installation.
 | Skill | Use it when |
 | --- | --- |
 | `/design-plan` | Start a complex feature: research the repository, settle decisions with you, and approve a plan you understand. |
-| `/continue-plan` | Resume a planned feature from its execution-progress file and decide what to do with the current phase. |
+| `/continue-plan` | Check on a planned feature, or resume running it from its execution-progress file. |
 | `/code-review` | Review a local change against a fixed Git revision and its originating issue or spec. |
 | `/pr-review` | Review a GitHub or Azure DevOps PR, inspect findings, and approve which comments may be posted. |
 | `/address-pr-comments` | Classify active GitHub or Azure DevOps PR feedback, settle conflicting or No-Go decisions, then implement, push, and resolve; reply only when an explanation or question is needed. |
@@ -32,24 +32,33 @@ In an active Copilot CLI session, run `/skills reload` after installation.
 
 ## Expected flow
 
+You are heavily involved in planning; after you approve the plan, the agent
+runs it through merge.
+
 1. Invoke `/design-plan` in the target repository. Ask about anything you
    don't understand, then approve the plan: problem, design, decisions, phase
-   outcomes, and the spec, where each spec item maps to one acceptance
-   criterion. Implementation details stay with the agent.
+   outcomes, the spec, where each spec item maps to one acceptance criterion,
+   and how it will be executed. **Approval authorizes the agent to publish and
+   merge every phase.** To limit that (for example, "stop at draft PRs"), say so
+   when approving.
 2. The same agent coordinates the feature through `continue-plan` and
    `execute-phase`. Per phase, `spec-executor` turns the spec into failing
-   tests, a spec check verifies them, then an implementer makes them pass
-   without touching them. `code-review` reviews the result, and
+   tests, which are checked once. An implementer makes them pass and fixes any
+   test that is wrong. `code-review` runs one full review and one follow-up.
    `execution-progress.json` records state.
-3. Tell the agent to publish. It writes the PR with `pr-description`, pushes,
-   and records the PR.
-4. Use `/continue-plan` for PR feedback or to report a merge; it moves to the
-   next phase. A folder alone requests status and a recommendation.
+3. The agent opens the PR, and `babysit-pr` takes it to merge. Meanwhile, the
+   agent starts the next phase.
 
-Plans are baselines, not frozen predictions. The agent records its own
-adaptations and phase splits; `amend-plan` asks you only when an approved
-outcome, acceptance criterion, contract, or decision would change. Plans are
-HTML by default. Legacy HTML logs are migrated before work begins.
+It asks you only when an approved outcome, public contract, or decision must
+change, a real blocker can't be fixed within the plan, a step needs your access
+or proof of presence, or the next phase needs a deployment. It fixes acceptance
+criteria, examples, and tests on its own through `amend-plan`, and reports those
+changes.
+
+Use `/continue-plan` with only the folder for status. Ask it to execute the plan
+to resume a run. Plans approved before this flow existed ask once whether to run
+through merge. Plans are HTML by default. Legacy HTML logs are migrated before
+work begins.
 
 ## Miscellaneous
 

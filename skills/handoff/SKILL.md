@@ -28,7 +28,8 @@ file. The handoff request authorizes checkpoint commits and normal pushes to
 the recorded source branches, not PRs or merges.
 
 1. Ask active workers to pause at a safe point and collect their state. If a
-   worker cannot be paused or its state is unknown, report it and stop.
+   worker cannot be paused or its state is unknown, report it and stop. Stop
+   any `babysit-pr` polling script; the next coordinator restarts it.
 2. Save to the log anything needed to continue: pending questions, worker state,
    uncommitted work, review state, discoveries, failed approaches, and the exact
    next action. Reference evidence instead of copying it. Keep the feature
